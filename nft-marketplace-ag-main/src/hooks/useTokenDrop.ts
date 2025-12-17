@@ -46,8 +46,9 @@ export function useTokenDrop() {
     }
 
     // 다음 드롭까지 남은 시간 계산
-    const timeUntilDrop = nextDropTime ? Number(nextDropTime) - Math.floor(Date.now() / 1000) : 0
-    const canDropNow = nextDropTime === null || nextDropTime === BigInt(0) || nextDropTime <= BigInt(Math.floor(Date.now() / 1000))
+    const nowSec = BigInt(Math.floor(Date.now() / 1000))
+    const timeUntilDrop = nextDropTime ? Number(nextDropTime - nowSec) : 0
+    const canDropNow = !nextDropTime || nextDropTime <= nowSec
 
     return {
         requestDrop,

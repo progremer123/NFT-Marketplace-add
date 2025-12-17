@@ -44,12 +44,12 @@ export function NFTCard({ tokenId, price, seller, isListed }: NFTCardProps) {
             // 토큰 allowance 확인
             const allowance = await publicClient?.readContract({
                 address: tokenContractAddress as `0x${string}`,
-                abi: tokenAbi,
+                abi: tokenAbi as any,
                 functionName: 'allowance',
                 args: [address, marketplaceContractAddress as `0x${string}`]
-            })
+            }) as bigint | undefined
 
-            if (allowance && allowance < price) {
+            if (typeof allowance === 'bigint' && allowance < price) {
                 // 토큰 승인이 필요함
                 writeContract({
                     address: tokenContractAddress as `0x${string}`,
