@@ -1,0 +1,17 @@
+import { http, createConfig } from 'wagmi'
+import { sepolia } from 'wagmi/chains'
+import { injected } from 'wagmi/connectors'
+
+export const config = createConfig({
+    chains: [sepolia],
+    connectors: [
+        injected(),
+    ],
+    transports: {
+        [sepolia.id]: http('https://ethereum-sepolia-rpc.publicnode.com', {
+            timeout: 30_000,
+            retryCount: 3,
+            retryDelay: 1000,
+        }),
+    },
+})
