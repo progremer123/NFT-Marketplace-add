@@ -27,9 +27,12 @@ export function Header() {
     return (
         <header className="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-950">
             <div className="flex items-center gap-8">
-                <Link href="/" className="text-2xl font-bold text-blue-600">
-                    🏪 NFT Market
-                </Link>
+                <div>
+                    <Link href="/" className="text-2xl font-bold text-blue-600">
+                        🏪 NFT Market
+                    </Link>
+                    <p className="text-xs text-gray-500 mt-1">92113633 백이랑</p>
+                </div>
                 <nav className="flex gap-6">
                     <Link href="/" className="hover:text-blue-500 font-medium transition-colors">
                         마켓플레이스
